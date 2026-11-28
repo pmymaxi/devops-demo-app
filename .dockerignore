@@ -1,0 +1,10 @@
+.git
+.gitignore
+.gitlab-ci.yml
+README.md
+tests/
+k8s/
+*.log
+*.swp
+.env
+.env.*

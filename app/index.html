@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevOps Diploma Demo Application">
+    <title>DevOps Diploma — Demo Application</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            background: #101827;
+            color: #e5edf8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            background:
+                radial-gradient(ellipse at 15% 10%, #243e62 0, transparent 45%),
+                radial-gradient(ellipse at 85% 90%, #253c50 0, transparent 40%),
+                #101827;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 7px 12px;
+            border: 1px solid #315b7c;
+            border-radius: 20px;
+            color: #83c5ff;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        h1 {
+            margin: 20px 0 10px;
+            font-size: clamp(36px, 7vw, 58px);
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            color: #a5b4c7;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0;
+            padding: 17px 20px;
+            background: #172b31;
+            border: 1px solid #28634e;
+            border-radius: 12px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #42d392;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #42d392;
+        }
+
+        .status strong { color: #75e4b1; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            padding: 22px;
+            background: #1a2638;
+            border: 1px solid #293b53;
+            border-radius: 14px;
+        }
+
+        .card h2 {
+            margin: 0 0 9px;
+            font-size: 16px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #9eafc3;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .release {
+            margin-top: 24px;
+            padding: 20px 22px;
+            background: #1a2638;
+            border: 1px solid #293b53;
+            border-radius: 14px;
+        }
+
+        .release h2 {
+            margin: 0 0 15px;
+            font-size: 16px;
+        }
+
+        .release-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #293b53;
+            font-size: 14px;
+        }
+
+        .release-row:last-child { border-bottom: none; }
+
+        .release-row span:first-child { color: #9eafc3; }
+
+        .value {
+            color: #83c5ff;
+            font-family: monospace;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #77899f;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .grid { grid-template-columns: 1fr; }
+            .release-row { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+
+<body>
+<main class="container">
+
+    <header class="header">
+        <span class="label">DEVOPS DIPLOMA PROJECT</span>
+
+        <h1>DevOps Diploma</h1>
+
+        <p class="subtitle">
+            Демонстрационное приложение для проверки
+            инфраструктуры, контейнеризации и автоматизированного
+            развёртывания в Kubernetes.
+        </p>
+    </header>
+
+    <section class="status">
+        <span class="dot"></span>
+        <strong>Приложение успешно запущено</strong>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <h2>☁️ Cloud Platform</h2>
+            <p>Yandex Cloud — облачная инфраструктура проекта.</p>
+        </article>
+
+        <article class="card">
+            <h2>⚙️ Orchestration</h2>
+            <p>Kubernetes — управление контейнерами и приложением.</p>
+        </article>
+
+        <article class="card">
+            <h2>🐳 Containerization</h2>
+            <p>Docker и Nginx — сборка и запуск приложения.</p>
+        </article>
+
+        <article class="card">
+            <h2>🚀 CI/CD</h2>
+            <p>GitLab CI — автоматизация сборки, публикации и деплоя.</p>
+        </article>
+    </section>
+
+    <section class="release">
+        <h2>Информация о сборке</h2>
+
+        <div class="release-row">
+            <span>Версия приложения</span>
+            <span class="value">__APP_VERSION__</span>
+        </div>
+
+        <div class="release-row">
+            <span>Идентификатор сборки</span>
+            <span class="value">__BUILD_COMMIT__</span>
+        </div>
+
+        <div class="release-row">
+            <span>Web Server</span>
+            <span class="value">Nginx</span>
+        </div>
+    </section>
+
+    <footer>
+        DevOps Diploma Project · Yandex Cloud · Kubernetes
+    </footer>
+
+</main>
+</body>
+</html>

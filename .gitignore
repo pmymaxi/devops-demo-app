@@ -1,0 +1,53 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+node_modules/
+dist/
+coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Editor files
+.idea/
+.vscode/
+.DS_Store
+
+# Credentials and private keys (never commit)
+credentials/
+**/credentials/
+.ssh/
+**/.ssh/
+id_rsa
+id_rsa.*
+**/id_rsa
+**/id_rsa.*
+id_ed25519
+id_ed25519.*
+**/id_ed25519
+**/id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+**/id_ecdsa
+**/id_ecdsa.*
+id_dsa
+id_dsa.*
+**/id_dsa
+**/id_dsa.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.ppk
+*.keystore
+*.backup
+*.orig
+*.swp
+*.swo
