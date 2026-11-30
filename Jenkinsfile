@@ -244,6 +244,7 @@ spec:
                     printf '{"auths":{"cr.yandex":{"auth":"%s"}}}\\n' "$AUTH" \
                         > /docker-config/config.json
 
+                    chown 1000:1000 /docker-config/config.json
                     chmod 0600 /docker-config/config.json
 
                     unset JWT TOKEN_RESPONSE IAM_TOKEN AUTH
