@@ -73,7 +73,6 @@ spec:
         disableConcurrentBuilds()
         timeout(time: 45, unit: 'MINUTES')
         skipDefaultCheckout(true)
-        timestamps()
     }
 
     stages {
