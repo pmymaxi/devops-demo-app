@@ -206,7 +206,9 @@ spec:
             }
             steps {
                 sh '''
-                    set -Eeuo pipefail
+                    set +x
+                    set -eu
+                    umask 077
 
                     : "${YC_SERVICE_ACCOUNT_ID:?Не задан Service Account ID}"
                     : "${YC_REGISTRY_ID:?Не задан идентификатор Container Registry}"
@@ -231,7 +233,7 @@ spec:
                             --data-urlencode "subject_token_type=urn:ietf:params:oauth:token-type:id_token"
                     )"
 
-                    IAM_TOKEN="$(jq -er '.access_token' <<< "$TOKEN_RESPONSE")"
+                    IAM_TOKEN="$(printf '%s' "$TOKEN_RESPONSE" | jq -er '.access_token')"
 
                     AUTH="$(printf 'iam:%s' "$IAM_TOKEN" | base64 | tr -d '\\n')"
 
