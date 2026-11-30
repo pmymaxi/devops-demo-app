@@ -60,6 +60,8 @@ spec:
         runAsGroup: 1000
         seccompProfile:
           type: Unconfined
+        appArmorProfile:
+          type: Unconfined
       volumeMounts:
         - name: docker-config
           mountPath: /home/user/.docker
