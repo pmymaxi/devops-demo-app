@@ -78,13 +78,13 @@ spec:
     stages {
         stage('Получение исходного кода') {
             steps {
-                checkout scm
-
                 script {
-                    env.GIT_COMMIT = sh(
-                        script: 'git rev-parse HEAD',
-                        returnStdout: true
-                    ).trim()
+                    def checkoutInfo = checkout scm
+                    env.GIT_COMMIT = checkoutInfo.GIT_COMMIT ?: env.GIT_COMMIT
+
+                    if (!env.GIT_COMMIT) {
+                        error('Не удалось определить SHA коммита после получения исходного кода.')
+                    }
                 }
             }
         }
