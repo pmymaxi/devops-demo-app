@@ -21,7 +21,7 @@ spec:
         - name: ycr-pull-secret
       containers:
         - name: nginx
-          image: cr.yandex/crplfg08ca11qq455rdl/devops-demo:v1.0.1
+          image: cr.yandex/crplfg08ca11qq455rdl/devops-demo:v1.0.2
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
