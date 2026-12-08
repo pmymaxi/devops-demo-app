@@ -17,6 +17,15 @@
 
 Образ получает тег `main-<короткий SHA коммита>`.
 
+## Kubernetes-манифесты и первое развёртывание
+
+- `k8s/namespace.yaml` и `k8s/service.yaml` применяются Ansible.
+- `k8s/deployment.yaml.j2` — шаблон Deployment. Ansible подставляет Registry ID из Terraform Main и явно заданный тег опубликованного образа.
+- Первоначальное развёртывание выполняется ролью `demo_app` из репозитория `devops-diploma-kubernetes` после настройки Jenkins WIF и YCR pull Secret.
+- Для первого запуска используйте тег успешно опубликованного образа (`main-<12 символов SHA>` или `vMAJOR.MINOR.PATCH`).
+
+После первоначального создания Deployment релизный pipeline обновляет образ существующего Deployment.
+
 ## Выпуск версии
 
 Релиз создаётся Git-тегом в формате `vMAJOR.MINOR.PATCH`, например:
