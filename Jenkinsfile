@@ -237,7 +237,7 @@ spec:
 
                     IAM_TOKEN="$(printf '%s' "$TOKEN_RESPONSE" | jq -er '.access_token')"
 
-                    AUTH="$(printf 'iam:%s' "$IAM_TOKEN" | base64 | tr -d '\\n')"
+                    AUTH="$(printf 'iam:%s' "$IAM_TOKEN" | base64 | tr -d '\n')"
 
                     mkdir -p /docker-config
 
